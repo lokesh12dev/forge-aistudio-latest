@@ -1,0 +1,152 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated member fitness profile, goals, body metrics, and UI preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "goal": { "type": "string", "enum": ["BUILD_MUSCLE", "LOSE_WEIGHT", "STAY_FIT", "IMPROVE_STRENGTH"] },
+        "experienceLevel": { "type": "string", "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"] },
+        "unitSystem": { "type": "string", "enum": ["METRIC", "IMPERIAL"] },
+        "themeMode": { "type": "string", "enum": ["DARK", "LIGHT", "SYSTEM"] },
+        "heightCm": { "type": "number" },
+        "currentWeightKg": { "type": "number" },
+        "targetWeightKg": { "type": "number" },
+        "dailyCalorieGoal": { "type": "integer" },
+        "proteinGoalG": { "type": "integer" },
+        "carbsGoalG": { "type": "integer" },
+        "fatGoalG": { "type": "integer" },
+        "onboardingCompleted": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "gender": { "type": "string" },
+        "ageRange": { "type": "string" },
+        "equipment": { "type": "array" },
+        "trainingDaysPerWeek": { "type": "integer" },
+        "sessionMinutes": { "type": "integer" },
+        "dietaryPreference": { "type": "string" },
+        "language": { "type": "string" },
+        "preferredPortal": { "type": "string", "enum": ["", "CLIENT", "TRAINER", "OWNER"] },
+        "lastActiveWorkspace": { "type": "string" },
+        "lastActiveOrgId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "goal", "experienceLevel", "unitSystem", "themeMode", "heightCm", "currentWeightKg", "targetWeightKg", "dailyCalorieGoal", "proteinGoalG", "carbsGoalG", "fatGoalG", "onboardingCompleted", "notificationsEnabled", "createdAt", "updatedAt"]
+    },
+    "TrainerProfile": {
+      "title": "TrainerProfile",
+      "description": "Trainer application and server-verified coaching credentials.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "yearsExperience": { "type": "integer" },
+        "specializations": { "type": "array" },
+        "qualifications": { "type": "string" },
+        "certifications": { "type": "string" },
+        "languages": { "type": "array" },
+        "availability": { "type": "string" },
+        "practiceMode": { "type": "string", "enum": ["INDEPENDENT", "GYM_EMPLOYED"] },
+        "verificationStatus": { "type": "string", "enum": ["PROFILE_INCOMPLETE", "VERIFICATION_PENDING", "INFO_REQUIRED", "APPROVED", "RESTRICTED", "SUSPENDED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "bio", "yearsExperience", "specializations", "qualifications", "certifications", "languages", "availability", "practiceMode", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "GymOrganization": {
+      "title": "GymOrganization",
+      "description": "Tenant-isolated gym business organization and setup wizard progress.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "businessCategory": { "type": "string" },
+        "country": { "type": "string" },
+        "currency": { "type": "string" },
+        "timeZone": { "type": "string" },
+        "primaryAddress": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "firstBranchName": { "type": "string" },
+        "operatingHours": { "type": "string" },
+        "facilities": { "type": "array" },
+        "ownerUserId": { "type": "string" },
+        "setupCompletedSteps": { "type": "array" },
+        "attendanceMethod": { "type": "string" },
+        "accountingTaxLabel": { "type": "string" },
+        "crmDefaultStage": { "type": "string" },
+        "commChannels": { "type": "array" },
+        "wizardCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "businessCategory", "country", "currency", "timeZone", "primaryAddress", "contactEmail", "contactPhone", "firstBranchName", "operatingHours", "facilities", "ownerUserId", "setupCompletedSteps", "attendanceMethod", "accountingTaxLabel", "crmDefaultStage", "commChannels", "wizardCompleted", "createdAt", "updatedAt"]
+    },
+    "WorkspaceMembership": {
+      "title": "WorkspaceMembership",
+      "description": "Server-verified role membership linking a user to a gym organization.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orgId": { "type": "string" },
+        "orgName": { "type": "string" },
+        "role": { "type": "string", "enum": ["OWNER", "BRANCH_MANAGER", "TRAINER", "RECEPTION", "ACCOUNTANT", "CLIENT"] },
+        "branchName": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "RESTRICTED", "REVOKED"] },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "invitationToken": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orgId", "orgName", "role", "branchName", "status", "displayName", "email", "invitationToken", "createdAt", "updatedAt"]
+    },
+    "ForgeInvitation": {
+      "title": "ForgeInvitation",
+      "description": "Single-use expirable invitation token for staff, trainers, or clients.",
+      "type": "object",
+      "properties": {
+        "token": { "type": "string" },
+        "orgId": { "type": "string" },
+        "orgName": { "type": "string" },
+        "intendedRole": { "type": "string", "enum": ["BRANCH_MANAGER", "TRAINER", "RECEPTION", "ACCOUNTANT", "CLIENT"] },
+        "branchScope": { "type": "string" },
+        "recipientEmail": { "type": "string" },
+        "issuerUserId": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "REVOKED", "EXPIRED"] },
+        "acceptedByUserId": { "type": "string" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["token", "orgId", "orgName", "intendedRole", "branchScope", "recipientEmail", "issuerUserId", "status", "acceptedByUserId", "expiresAt", "createdAt", "updatedAt"]
+    },
+    "CoachingConversation": {
+      "title": "CoachingConversation",
+      "description": "Private coaching or gym support conversation restricted to participants.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "participantNames": { "type": "object" },
+        "conversationType": { "type": "string", "enum": ["COACHING", "GYM_SUPPORT"] },
+        "orgId": { "type": "string" },
+        "title": { "type": "string" },
+        "lastMessagePreview": { "type": "string" },
+        "createdByUserId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantUids", "conversationType", "orgId", "title", "lastMessagePreview", "createdByUserId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" } },
+    "/trainerProfiles/{userId}": { "schema": { "$ref": "#/entities/TrainerProfile" } },
+    "/organizations/{orgId}": { "schema": { "$ref": "#/entities/GymOrganization" } },
+    "/memberships/{membershipId}": { "schema": { "$ref": "#/entities/WorkspaceMembership" } },
+    "/invitations/{token}": { "schema": { "$ref": "#/entities/ForgeInvitation" } },
+    "/conversations/{conversationId}": { "schema": { "$ref": "#/entities/CoachingConversation" } }
+  }
+}
